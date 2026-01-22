@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>KeepItAll – ваш личный финансовый ассистент</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/pages-app.css" />
+
+</head>
+<body class="page page--landing">
+<div class="page__background"></div>
+
+<!-- Шапка -->
+<header class="header">
+    <div class="container header__inner">
+        <a href="#" class="logo header__logo">
+            <img
+                    src="assets/Component%2010.png"
+                    alt="KeepItAll"
+                    class="logo__icon"
+            />
+            <span class="logo__text">KeepItAll</span>
+        </a>
+
+
+        <button
+                class="button button--primary header__login-button"
+                type="button"
+                data-open-auth
+        >
+            Вход
+        </button>
+    </div>
+</header>
+
+<main class="main">
+    <!-- ================= ЛЕНДИНГ (ЭКРАН САЙТА) ================= -->
+    <section class="hero" id="landing-screen">
+        <div class="container hero__inner">
+            <h1 class="hero__title">
+                KeepItAll – ваш личный<br />
+                финансовый ассистент
+            </h1>
+
+            <div class="hero__cards">
+                <article class="hero-card">
+                    <h2 class="hero-card__title">Для внедрения в бизнес</h2>
+                    <p class="hero-card__text">
+                        Ассистент ваших сотрудников, как корпоративный бенефит
+                        для <span class="text-accent">привлечения и удержания талантов</span>
+                    </p>
+                </article>
+
+                <article class="hero-card">
+                    <h2 class="hero-card__title">Для личного использования</h2>
+                    <p class="hero-card__text">
+                        Ассистент для вашего <span class="text-accent">финансового благополучия</span>,
+                        а также <span class="text-accent">снижения стресса и неопределенности</span>
+                    </p>
+                </article>
+            </div>
+
+            <section class="features" aria-labelledby="features-title">
+                <h2 class="features__title" id="features-title">
+                    С чем поможет KeepItAll?
+                </h2>
+
+                <div class="features__grid">
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Цели</h3>
+                        <p class="feature-card__text">
+                            Поможет поставить финансовые цели и будет отслеживать
+                            прогресс их достижения
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Долги</h3>
+                        <p class="feature-card__text">
+                            Укажет, как правильно распоряжаться с текущими долгами,
+                            создаст план погашения
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Фин стресс</h3>
+                        <p class="feature-card__text">
+                            Проанализирует причины стресса и предложит способы его снижения
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Фин здоровье</h3>
+                        <p class="feature-card__text">
+                            Отразит общее финансовое положение, укажет на необходимые
+                            шаги к улучшению
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Бюджет</h3>
+                        <p class="feature-card__text">
+                            Создаст план и поможет контролировать его распределение
+                            по категориям
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3 class="feature-card__title">Инвестиции</h3>
+                        <p class="feature-card__text">
+                            Обучит инвестиционной грамотности, поможет определить
+                            стратегию инвестирования
+                        </p>
+                    </article>
+
+                    <!--**<article class="feature-card feature-card--bonus">
+                        <div class="feature-card__badge">Бонус</div>
+                        <h3 class="feature-card__title">Корпоративные льготы</h3>
+                        <p class="feature-card__text">
+                            Подскажет, как лучше использовать корпоративные бенефиты
+                        </p>
+                    </article>
+
+                    <article class="feature-card feature-card--bonus">
+                        <div class="feature-card__badge">Бонус</div>
+                        <h3 class="feature-card__title">Общение</h3>
+                        <p class="feature-card__text">
+                            Пообщается на любую тревожащую тему
+                        </p>
+                    </article>**-->
+                    <article class="feature-card feature-card--bonus">
+                        <img
+                                src="assets/Component%208.png"
+                                alt="Бонус"
+                                class="feature-card__bonus-icon"
+                        />
+                        <h3 class="feature-card__title">Корпоративные льготы</h3>
+                        <p class="feature-card__text">
+                            Подскажет, как лучше использовать корпоративные бенефиты
+                        </p>
+                    </article>
+
+                    <article class="feature-card feature-card--bonus">
+                        <img
+                                src="assets/Component%208.png"
+                                alt="Бонус"
+                                class="feature-card__bonus-icon"
+                        />
+                        <h3 class="feature-card__title">Общение</h3>
+                        <p class="feature-card__text">
+                            Пообщается на любую тревожащую тему
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- ================= ЭКРАН ПОСЛЕ КНОПКИ "ВХОД" ================= -->
+    <!-- По умолчанию скрыт (page--landing). Показываешь через JS, добавляя классы. -->
+    <section class="auth" id="auth-screen" hidden>
+        <div class="container auth__inner">
+            <h1 class="auth__title">
+                KeepItAll – ваш личный<br />
+                финансовый ассистент
+            </h1>
+
+            <div class="auth-card">
+                <!-- Вкладки ролей -->
+                <div class="auth-card__tabs">
+                    <button
+                            class="auth-tab auth-tab--active"
+                            type="button"
+                            data-role="user"
+                    >
+                        Я пользователь
+                    </button>
+                    <button
+                            class="auth-tab"
+                            type="button"
+                            data-role="company"
+                    >
+                        Я представитель компании
+                    </button>
+                </div>
+
+                <!-- Сообщение об ошибке / успехе -->
+                <div id="auth-message" class="auth-message"></div>
+
+                <!-- ФОРМА ВХОДА -->
+                <form class="auth-form" id="login-form" autocomplete="on" data-role="user">
+                    <label class="field auth-form__field">
+                        <span class="field__label">Логин</span>
+                        <input
+                                type="text"
+                                name="login"
+                                class="field__input"
+                                placeholder="Введите"
+                                required
+                        />
+                    </label>
+
+                    <label class="field auth-form__field">
+                        <span class="field__label">Пароль</span>
+                        <input
+                                type="password"
+                                name="password"
+                                class="field__input"
+                                placeholder="Введите"
+                                required
+                        />
+                    </label>
+
+                    <button
+                            class="button button--primary auth-form__submit"
+                            type="submit"
+                    >
+                        Войти
+                    </button>
+
+                    <div class="auth-form__links">
+                        <a href="#" class="link auth-form__link">Забыли пароль?</a>
+                        <a
+                                href="#"
+                                class="link auth-form__link"
+                                data-open-register
+                        >Зарегистрироваться</a>
+                    </div>
+                </form>
+
+                <!-- ФОРМА РЕГИСТРАЦИИ (по умолчанию скрыта) -->
+                <form class="auth-form" id="register-form" autocomplete="on" hidden>
+                    <label class="field auth-form__field">
+                        <span class="field__label">Логин</span>
+                        <input
+                                type="text"
+                                name="login"
+                                class="field__input"
+                                placeholder="Придумайте логин"
+                                required
+                        />
+                    </label>
+
+                    <label class="field auth-form__field">
+                        <span class="field__label">Пароль</span>
+                        <input
+                                type="password"
+                                name="password"
+                                class="field__input"
+                                placeholder="Придумайте пароль"
+                                required
+                        />
+                    </label>
+
+                    <label class="field auth-form__field">
+                        <span class="field__label">Повторите пароль</span>
+                        <input
+                                type="password"
+                                name="passwordRepeat"
+                                class="field__input"
+                                placeholder="Повторите пароль"
+                                required
+                        />
+                    </label>
+
+                    <button
+                            class="button button--primary auth-form__submit"
+                            type="submit"
+                    >
+                        Зарегистрироваться
+                    </button>
+
+                    <div class="auth-form__links">
+                        <span class="auth-form__text">Уже есть аккаунт?</span>
+                        <a
+                                href="#"
+                                class="link auth-form__link"
+                                data-open-login
+                        >Войти</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Подвал -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <span class="footer__label">Контакты</span>
+        <a href="https://t.me/krmznkh" class="footer__link" target="_blank" rel="noreferrer">@krmznkh</a>
+        <a href="https://t.me/Sutrow" class="footer__link" target="_blank" rel="noreferrer">@Sutrow</a>
+    </div>
+</footer>
+
+<!-- Скрипты -->
+<script src="js/main.js" type="module"></script>
+</body>
+</html>

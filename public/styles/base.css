@@ -1,0 +1,125 @@
+/* ==== БАЗА, РЕСТЫ, ПЕРЕМЕННЫЕ ==== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* фон и карточки */
+    --color-bg: #001124;
+    --color-bg-card: #02030f;
+    --color-bg-card-elevated: #02030f;
+    --color-surface: rgba(0, 0, 0, 0.9);
+
+    /* основные цвета из макета */
+    --color-primary: #0030f5;               /* ярко-синий из Figma */
+    --color-primary-soft: rgba(0, 48, 245, 0.35);
+    --color-primary-bright: #0030f5;
+    --color-accent-blue: #869dff;           /* подсветка текста */
+    --color-accent-green: #8fff00;          /* звёздочки/лейблы */
+
+    --color-text: #ffffff;
+    --color-text-muted: #e4e5e8;           /* серый из макета */
+    --color-border-subtle: rgba(0, 0, 0, 0.72);
+
+    /* остальное можно оставить как было */
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 999px;
+
+    --shadow-soft: 0 40px 80px rgba(0, 0, 0, 0.9);
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.875rem;
+    --font-size-3xl: 2.25rem;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: #001124; /* чтобы без градиента не было вспышек */
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+input,
+textarea {
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Скрытый текст для доступности */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Глобально: всё, что с атрибутом hidden, не показываем */
+[hidden] {
+    display: none !important;
+}
+

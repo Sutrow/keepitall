@@ -1,0 +1,404 @@
+/* =============== СТРАНИЦА АССИСТЕНТА (app.html) =============== */
+
+/* Отступы вокруг основной карточки */
+/* ===== FIX: страница ассистента без роста по высоте, со скроллом внутри ===== */
+
+/* чтобы страница не росла и не скроллилась целиком */
+.page--assistant {
+    overflow: hidden;
+}
+
+/* отступы от краёв (и по ширине, и по высоте) */
+.page--assistant .main {
+    padding: 48px;          /* <-- это “отступы от краёв”. хочешь больше — ставь 64/80/120 */
+    flex: 1;
+    min-height: 0;
+}
+
+/* секция ассистента должна растягиваться на высоту main */
+.page--assistant #assistant-screen {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+
+
+/* сама серая карточка теперь фиксирована по высоте (внутри доступной области) */
+.assistant__inner {
+    flex: 1;
+    height: 100%;
+    min-height: 0;          /* КРИТИЧНО для скролла во flex */
+}
+
+/* колонки тоже должны уметь “сжиматься”, иначе скролл не появится */
+.assistant-sidebar,
+.assistant-chat {
+    min-height: 0;
+}
+
+/* история — занимает оставшееся место и скроллится */
+.assistant-history {
+    flex: 1;
+    min-height: 0;
+    max-height: none;       /* убираем твой лимит 230px */
+    overflow-y: auto;
+}
+
+/* чат — скроллится внутри, а не растягивает карточку */
+.assistant-chat__window {
+    flex: 1;
+    min-height: 0;          /* КРИТИЧНО */
+    overflow-y: auto;
+}
+
+
+/* Одна большая подложка под левую колонку и чат */
+/* src/styles/pages-app.css */
+
+.assistant__inner {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 32px 32px 28px;
+    border-radius: 40px;
+    display: flex;
+    gap: 0;
+
+    background:
+            radial-gradient(circle at 80% 20%, rgba(0, 115, 255, 0.55) 0, rgba(0, 115, 255, 0) 55%),
+            linear-gradient(135deg, #4c5565 0%, #646e7e 40%, #515b6c 100%);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+
+    min-height: 0;
+    overflow: hidden;              /* всё, что не влезло – скроллится внутри */
+}
+
+
+/* ================= ЛЕВАЯ КОЛОНКА (темы и история) ================= */
+
+.assistant-sidebar {
+    width: 300px;
+    padding-right: 28px;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid rgba(134, 157, 255, 0.4);
+}
+
+.assistant-sidebar__title {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(134, 157, 255, 0.6);
+    padding-bottom: 6px;
+}
+
+/* Список тем */
+.assistant-menu {
+    list-style: none;
+    margin: 16px 0 28px;
+    padding: 0;
+}
+
+.assistant-menu__item {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+.assistant-menu__item--active {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Заголовок "История" */
+.assistant-sidebar__subtitle {
+    margin: 4px 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #869dff;
+    border-top: 2px solid rgba(134, 157, 255, 0.4);
+    padding-top: 10px;
+}
+
+/* История запросов
+.assistant-history {
+    margin-top: 8px;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 8px;
+}*/
+
+.assistant-history__placeholder {
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.assistant-history__item {
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.assistant-history__date {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.assistant-history__text {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+
+/* ================= ПРАВАЯ ЧАСТЬ (окно чата) ================= */
+
+.assistant-chat {
+    flex: 1;
+    padding-left: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Центрированное приветствие */
+/* Окно чата – вертикальный список сообщений */
+.assistant-chat__window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 28px 32px;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+/* приветствие, которое видно до первого сообщения */
+.assistant-chat__greeting {
+    margin: auto 0;
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Базовый вид сообщения */
+.assistant-chat__message {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* Сообщение пользователя (справа, светлое) */
+.assistant-chat__message--user {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.95);
+    color: #111827;
+}
+
+/* Сообщение бота (слева, тёмное) */
+.assistant-chat__message--bot {
+    align-self: flex-start;
+    background: rgba(15, 23, 42, 0.8);
+    color: #f9fafb;
+}
+
+/* Подсказки/сервисные сообщения */
+.assistant-chat__message--hint {
+    opacity: 0.8;
+    font-size: 13px;
+}
+
+.assistant-chat__message--typing {
+    font-style: italic;
+}
+
+
+
+
+#assistant-user-name {
+    font-weight: 700;
+}
+
+/* ================= ПОЛЕ ДЛЯ ПЕРЕПИСКИ (сделано больше) ================= */
+
+/* большая «капсула» по всей ширине, как на макете */
+.assistant-chat__form {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    background: rgba(244, 244, 244, 0.96);
+    border-radius: 999px;
+    padding: 18px 24px 18px 26px; /* высота больше за счёт паддингов */
+}
+
+/* само текстовое поле */
+.assistant-chat__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #111827;
+    min-height: 28px;
+}
+
+.assistant-chat__input::placeholder {
+    color: rgba(17, 24, 39, 0.55);
+}
+
+/* кнопка отправки (кружок со стрелкой) */
+.assistant-chat__send-button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    margin-left: 12px;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    line-height: 1;
+    background: #6c7cff;
+    color: #ffffff;
+}
+
+/* ================= АДАПТИВ ================= */
+
+@media (max-width: 1100px) {
+    .assistant__inner {
+        flex-direction: column;
+        padding: 24px 24px 22px;
+        border-radius: 32px;
+    }
+
+    .assistant-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid rgba(134, 157, 255, 0.4);
+        padding-right: 0;
+        padding-bottom: 20px;
+        margin-bottom: 12px;
+    }
+
+    .assistant-chat {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .page--assistant .main {
+        padding: 72px 0 64px;
+    }
+
+    .assistant-chat__greeting {
+        font-size: 24px;
+    }
+
+    .assistant-chat__form {
+        margin-top: 24px;
+        padding: 14px 18px 14px 20px;
+    }
+
+    .assistant-chat__send-button {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+
+
+
+/* ===== ASSISTANT LAYOUT FIX (скролл внутри, без роста карточки) ===== */
+
+.page {
+    min-height: 100dvh; /* стабильнее чем 100vh */
+}
+
+/* Отступы от краёв экрана (регулируй цифры тут) */
+.page--assistant .main {
+    flex: 1;
+    min-height: 0;
+
+    --pad-x: clamp(24px, 6vw, 160px); /* слева/справа */
+    --pad-y: clamp(24px, 5vh, 120px); /* сверху/снизу */
+    padding: var(--pad-y) var(--pad-x);
+}
+
+/* Секция ассистента занимает всю высоту main */
+.page--assistant #assistant-screen {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+/* Серая карточка НЕ растёт, всё лишнее скроллится внутри */
+.page--assistant #assistant-screen > .container.assistant__inner {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Чтобы внутренние flex-колонки могли сжиматься и давать скролл */
+.assistant-sidebar,
+.assistant-chat {
+    min-height: 0;
+}
+
+/* История занимает оставшееся место и скроллится */
+.assistant-history {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+}
+
+/* Чат: окно скроллится, инпут всегда снизу */
+.assistant-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.assistant-chat__window {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+/* ВАЖНО: убираем margin-top, иначе он “съедает” высоту */
+.assistant-chat__form {
+    margin-top: 0;
+    flex: 0 0 auto;
+}
+
+
+.assistant-history__new{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.35);
+    color: rgba(255,255,255,0.95);
+    text-align: left;
+}
+.assistant-history__new:hover{
+    background: rgba(15, 23, 42, 0.55);
+}

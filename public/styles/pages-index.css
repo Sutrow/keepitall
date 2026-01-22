@@ -1,0 +1,74 @@
+/* ==== СПЕЦИФИЧЕСКИЕ СТИЛИ ДЛЯ index.html ==== */
+
+/* Состояния страницы: лендинг/авторизация (если захочешь переключать классами) */
+.page--landing #auth-screen {
+    display: none;
+}
+
+.page--landing #landing-screen {
+    display: block;
+}
+
+.page--auth #landing-screen {
+    display: none;
+}
+
+.page--auth #auth-screen {
+    display: block;
+}
+
+/* Доп. оформление хэдера на фоне */
+
+.header__login-button {
+    font-size: var(--font-size-sm);
+    padding-inline: 1.8rem;
+}
+
+/* HERO / LANDING */
+
+.hero__cards {
+    margin-top: 1.75rem;
+    margin-bottom: 2.25rem;
+}
+
+.features__title {
+    font-weight: 600;
+}
+
+/* Небольшой "glow" снизу у секции возможностей */
+.features__grid {
+    position: relative;
+}
+
+/*
+.features__grid::after {
+    content: "";
+    position: absolute;
+    inset: auto 10% -40px;
+    height: 80px;
+    background: radial-gradient(circle at 50% 0, rgba(37, 99, 235, 0.3), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}*/
+
+/* AUTH */
+
+.auth__title {
+    max-width: 26ch;
+}
+
+/* Мобильные уточнения */
+
+@media (max-width: 767px) {
+    .hero {
+        text-align: left;
+    }
+
+    .hero__title {
+        max-width: none;
+    }
+
+    .features__title {
+        font-size: 1.4rem;
+    }
+}

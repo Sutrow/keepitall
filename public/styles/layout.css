@@ -1,0 +1,158 @@
+/* ==== ОБЩИЙ ЛЕЙАУТ, КОНТЕЙНЕР, ФОН ==== */
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+}
+
+.page__background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    /* фон максимально близкий к макету */
+    background:
+        /* яркое синее пятно справа по центру */
+            radial-gradient(circle at 65% 35%, #0030f5 0%, rgba(0, 48, 245, 0) 55%),
+                /* лёгкое синее свечение слева */
+            radial-gradient(circle at 5% 45%, #00254f 0%, rgba(0, 37, 79, 0) 55%),
+                /* основной градиент фона */
+            linear-gradient(90deg, #001124 0%, #00254f 100%);
+}
+
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+}
+
+/* ==== HEADER ==== */
+
+.header {
+    padding-block: 1.5rem; /* было 1.25rem */
+}
+
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==== MAIN / FOOTER ==== */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    padding-block: 0.75rem 1.25rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.footer__inner {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+}
+
+.footer__label {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.65rem;
+}
+
+.footer__link {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-decoration-color: rgba(148, 163, 184, 0.4);
+    text-underline-offset: 2px;
+}
+
+.footer__link:hover {
+    color: #e5e7eb;
+}
+
+/* ==== HERO / LANDING ==== */
+
+.hero {
+    padding-block: 2.5rem 3.5rem;
+}
+
+.hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;   /* было flex-start */
+}
+
+.hero__title {
+    text-align: center;
+    margin: 0 auto;
+    max-width: 28ch; /* чтобы строки были похожи на макет */
+}
+
+.hero__title {
+    font-size: clamp(2rem, 3vw + 1.4rem, 3rem);
+    line-height: 1.15;
+    font-weight: 700;
+    max-width: 24ch;
+}
+
+/* ==== AUTH SECTION (ЛОГИН) ==== */
+
+.auth {
+    padding-block: 3.5rem 4rem;
+}
+
+.auth__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2.5rem;
+}
+
+.auth__title {
+    font-size: clamp(2rem, 3vw + 1.4rem, 3rem);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+/* ==== АДАПТИВ ==== */
+
+@media (min-width: 768px) {
+    .hero {
+        padding-block: 4rem 4.5rem;
+    }
+
+    .hero__inner {
+        gap: 3.5rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .header__inner {
+        gap: 1rem;
+    }
+
+    .footer__inner {
+        flex-wrap: wrap;
+    }
+
+    .hero__inner {
+        align-items: stretch;
+    }
+}

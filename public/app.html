@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>KeepItAll — ассистент</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- те же базовые стили -->
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/pages-app.css" />
+    <!-- при желании позже можно сделать отдельный pages-app.css -->
+</head>
+<body class="page page--assistant">
+<div class="page__background"></div>
+
+<!-- Шапка -->
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo header__logo">
+            <img
+                    src="assets/Component%2010555.png"
+                    alt="KeepItAll"
+                    class="logo__icon"
+            />
+            <span class="logo__text">KeepItAll</span>
+        </a>
+
+        <button
+                class="button header__login-button"
+                type="button"
+                id="logout-button"
+        >
+            Выйти
+        </button>
+    </div>
+</header>
+
+<main class="main">
+    <section class="assistant" id="assistant-screen">
+        <div class="container assistant__inner">
+            <!-- Левая колонка -->
+            <aside class="assistant-sidebar">
+                <h2 class="assistant-sidebar__title">Что обсудим?</h2>
+
+                <ul class="assistant-menu">
+                    <li class="assistant-menu__item assistant-menu__item--active">
+                        Текущие финансы
+                    </li>
+                    <li class="assistant-menu__item">Мои цели</li>
+                    <li class="assistant-menu__item">Бюджет</li>
+                    <li class="assistant-menu__item">Долги</li>
+                    <li class="assistant-menu__item">Подушка безопасности</li>
+                    <li class="assistant-menu__item">Финансовый стресс</li>
+                    <li class="assistant-menu__item">Корпоративные льготы</li>
+                    <li class="assistant-menu__item">Инвестиции</li>
+                    <li class="assistant-menu__item">Хочу общаться</li>
+                </ul>
+
+                <h3 class="assistant-sidebar__subtitle">История</h3>
+
+                <button class="assistant-history__new" type="button" id="new-chat">
+                    + Новый чат
+                </button>
+
+                <div class="assistant-history">
+                    <!-- пока заглушка, потом сюда можно выводить запросы -->
+                    <div class="assistant-history__placeholder">
+                        История запросов появится здесь
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Правая часть — блок ассистента -->
+            <section class="assistant-chat">
+                <div class="assistant-chat__window">
+                    <p class="assistant-chat__greeting">
+                        <span id="assistant-user-name">Иван</span>, здравствуйте!<br />
+                        Я Ваш персональный Финансовый ассистент
+                    </p>
+                </div>
+
+                <form class="assistant-chat__form" id="assistant-form">
+                    <input
+                            type="text"
+                            class="assistant-chat__input"
+                            name="message"
+                            placeholder="Ввод текста пользователя"
+                            autocomplete="off"
+                    />
+                    <button
+                            type="submit"
+                            class="assistant-chat__send-button"
+                            aria-label="Отправить"
+                    >
+                        ⬆️
+                    </button>
+                </form>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- Подвал -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <span class="footer__label">Контакты</span>
+        <a
+                href="https://t.me/krmznkh"
+                class="footer__link"
+                target="_blank"
+                rel="noreferrer"
+        >@krmznkh</a>
+        <a
+                href="https://t.me/Sutrow"
+                class="footer__link"
+                target="_blank"
+                rel="noreferrer"
+        >@Sutrow</a>
+    </div>
+</footer>
+
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
